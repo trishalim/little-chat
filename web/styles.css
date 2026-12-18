@@ -1,0 +1,135 @@
+@import "tailwindcss" source(none);
+@import "@fontsource-variable/inter/wght.css";
+
+/* Only scan our own code. Server-rendered pages (error, privacy) live in src/. */
+@source "../web";
+@source "../src";
+
+/*
+ * shadcn/ui theme tokens, light only. The pink is the Hot Girls Code brand pink:
+ * it fills primary buttons with near-black text. Pink is too light for text on
+ * white, so links, focus rings and the current page use the deep pink.
+ */
+:root {
+  color-scheme: light;
+  --radius: 0.625rem;
+  --background: #fbfafb;
+  --foreground: #1c1a1f;
+  --card: #ffffff;
+  --card-foreground: #1c1a1f;
+  --popover: #ffffff;
+  --popover-foreground: #1c1a1f;
+  --primary: #ed9cff;
+  --primary-hover: #e383f8;
+  --primary-foreground: #111014;
+  --secondary: #f4f2f5;
+  --secondary-foreground: #1c1a1f;
+  --muted: #f4f2f5;
+  --muted-foreground: #64606a;
+  --accent: #f9e3ff;
+  --accent-foreground: #5c2270;
+  --brand-deep: #8a3ba0;
+  --destructive: #a0414c;
+  --destructive-soft: #fbedef;
+  --success: #1d6a42;
+  --success-soft: #e2f3e9;
+  --border: #e6e2e8;
+  --input: #8e8994;
+  --ring: #8a3ba0;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-brand-deep: var(--brand-deep);
+  --color-destructive: var(--destructive);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  body {
+    @apply min-h-dvh;
+  }
+  /* Links styled as buttons (data-slot) take the button's colours. */
+  a:not([data-slot]) {
+    @apply text-brand-deep underline-offset-4 hover:underline;
+  }
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-ring;
+  }
+  /* Form controls draw their own ring. */
+  input:focus-visible,
+  textarea:focus-visible,
+  button:focus-visible,
+  [role="checkbox"]:focus-visible {
+    outline: none;
+  }
+  code {
+    @apply rounded bg-muted px-1 py-0.5 font-mono text-[0.85em] [overflow-wrap:anywhere];
+  }
+  summary {
+    @apply cursor-pointer;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  .brand {
+    @apply inline-flex items-center gap-2 text-lg font-bold tracking-tight whitespace-nowrap text-foreground no-underline hover:no-underline;
+  }
+  .brand-dot {
+    @apply size-2 rounded-full bg-primary;
+  }
+  /* Error and privacy pages, rendered by the server without React. */
+  .static-page {
+    @apply mx-auto max-w-2xl px-5 py-12 sm:py-16;
+  }
+  .static-page .brand {
+    @apply mb-10;
+  }
+  .static-page h1 {
+    @apply mb-4 text-3xl font-semibold tracking-tight text-balance;
+  }
+  .static-page h2 {
+    @apply mt-10 mb-3 text-lg font-semibold tracking-tight;
+  }
+  .static-page p {
+    @apply mb-4 leading-7;
+  }
+}

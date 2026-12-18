@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+data/*
+!data/.gitkeep
+LOCAL_ACCESS.md
+test-results/
+playwright-report/
+.DS_Store
+
+.vercel/
+public/app/
