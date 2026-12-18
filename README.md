@@ -13,6 +13,14 @@ The admin interface lives at `/admin`, behind a single password. The site has no
 - A [Meta for Developers](https://developers.facebook.com/apps/) app you create yourself
 - A public HTTPS URL for Instagram's webhooks: either an always-on server with a domain (Docker + Caddy) or a Vercel project with a Turso database
 
+## Install with an AI agent
+
+You can let a coding agent such as Claude Code or Codex do the setup. Open this repository with your agent and paste:
+
+> Install Little Chat from this repository. Read AGENTS.md and README.md first. Get it running locally, then help me deploy it. Ask which hosting option I want before creating paid resources. Generate fresh secrets without printing them in chat. Guide me through the Meta account steps you cannot complete. Verify a real comment-to-DM delivery before saying the integration works.
+
+[AGENTS.md](AGENTS.md) gives the agent the install steps and the rules for changing the code safely. You'll still need to do some steps yourself: signing in to Meta, accepting the tester invitation in Instagram, and sending a real test comment from a second account.
+
 ## Try it locally
 
 ```sh
